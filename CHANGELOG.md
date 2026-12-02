@@ -5,6 +5,16 @@ session from undoing a deliberate choice.
 
 ## [Unreleased]
 
+## v0.23.0 — 2026-12-02
+
+Tag: root module **v0.23.0**. Additive.
+
+### Added
+
+- **`loopback.WritePage` and `loopback.Page`.** A CLI that runs its own callback server (the
+  `facile` installer, whose callback shape comes from its catalog) draws the same muse page as
+  a `Listener` instead of a copy of it.
+
 ## v0.22.0 — 2026-12-02
 
 Tag: root module **v0.22.0**. Additive. No route, migration, CSRF or `pg.Schema` change.

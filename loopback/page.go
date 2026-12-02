@@ -69,3 +69,13 @@ func (l *Listener) signedIn() string {
 	}
 	return "Your login is complete."
 }
+
+// Page is the page this package draws, for a CLI that runs its own callback
+// server rather than a Listener. It is the same markup, so a login reads the
+// same whichever listener answered it.
+type Page = handoff.Page
+
+// WritePage renders page under status. The caller sets Cache-Control.
+func WritePage(w http.ResponseWriter, status int, page Page) {
+	handoff.Write(w, status, page)
+}
