@@ -100,3 +100,37 @@ func TestHostileValuesAreEscapedRatherThanExecuted(t *testing.T) {
 		t.Errorf("a value escaped its attribute:\n%s", page)
 	}
 }
+
+// A CLI page carries its logo and its fonts inline and draws no border, which
+// is the muse contract: separation comes from fills, never from a line.
+func TestTheLoopbackPageIsSelfContainedAndBorderless(t *testing.T) {
+	recorder := httptest.NewRecorder()
+	handoff.Write(recorder, http.StatusOK, handoff.Page{
+		AppName: "Mycelium",
+		LogoSVG: []byte(`<svg xmlns="http://www.w3.org/2000/svg"/>`),
+		Heading: "Signed in",
+		Body:    "Mycelium has your login.",
+	})
+
+	page := recorder.Body.String()
+	for _, want := range []string{`<img src="data:image/svg`, "font-family:'Magnetik'", "data:font/woff2;base64,"} {
+		if !strings.Contains(page, want) {
+			t.Errorf("the page is missing %q", want)
+		}
+	}
+	if strings.Contains(page, "ZgotmplZ") {
+		t.Error("html/template refused a value the page needs")
+	}
+	if strings.Contains(strings.ReplaceAll(page, "border:0", ""), "border:") {
+		t.Error("the page draws a border")
+	}
+}
+
+// Bytes that are not an SVG document are not inlined as one.
+func TestALogoThatIsNotAnSVGIsDropped(t *testing.T) {
+	recorder := httptest.NewRecorder()
+	handoff.Write(recorder, http.StatusOK, handoff.Page{AppName: "Journal", LogoSVG: []byte("GIF89a"), Heading: "Signed in"})
+	if strings.Contains(recorder.Body.String(), "<img") {
+		t.Error("a non-SVG logo was drawn")
+	}
+}

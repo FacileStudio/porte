@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Heading}} · {{.AppName}}</title>
+{{with logo .}}<link rel="icon" href="{{.}}">{{end}}
+<style>
+  {{fonts}}
+  :root{color-scheme:light;--fc-page:oklch(1 0 0);--fc-component:oklch(0.975 0 0);--fc-surface:oklch(0.95 0 0);
+        --fc-fg:oklch(0.145 0 0);--fc-fg-muted:oklch(0.5 0 0);--fc-accent:oklch(0.145 0 0);--fc-accent-fg:oklch(1 0 0);
+        --fc-ring:oklch(0.4 0 0);--fc-warning:oklch(0.52 0.13 75)}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--fc-page:oklch(0.09 0 0);--fc-component:oklch(0.16 0 0);
+        --fc-surface:oklch(0.21 0 0);--fc-fg:oklch(0.985 0 0);--fc-fg-muted:oklch(0.64 0 0);--fc-accent:oklch(0.985 0 0);
+        --fc-accent-fg:oklch(0.09 0 0);--fc-ring:oklch(0.6 0 0);--fc-warning:oklch(0.8 0.13 75)}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:2.5rem 1rem;
+       background:var(--fc-page);color:var(--fc-fg);-webkit-font-smoothing:antialiased;
+       font:400 1rem/1.5rem 'Magnetik',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  main{display:flex;flex-direction:column;align-items:center;gap:1.5rem;width:100%;max-width:360px}
+  .card{display:flex;flex-direction:column;align-items:center;gap:1.5rem;width:100%;padding:1.5rem;
+        border:0;border-radius:12px;background:var(--fc-component);text-align:center}
+  .brand{display:flex;align-items:center;justify-content:center;gap:.75rem}
+  .brand img{display:block;width:2.5rem;height:2.5rem;border-radius:8px}
+  .brand span{font-size:1.375rem;line-height:1.75rem;font-weight:500}
+  .msg h1{margin:0;font-size:1.125rem;line-height:1.75rem;font-weight:500}
+  .msg p{margin:.25rem 0 0;font-size:.875rem;line-height:1.25rem;color:var(--fc-fg-muted)}
+  .msg p.warn{color:var(--fc-warning)}
+  .code{display:flex;align-items:center;gap:.5rem;width:100%}
+  .code output{flex:1;min-width:0;padding:.625rem .75rem;border:0;border-radius:8px;background:var(--fc-surface);
+               font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+               font-size:1rem;letter-spacing:.12em;word-break:break-all}
+  button{flex:none;height:2.75rem;padding:0 1.25rem;border:0;border-radius:999px;background:var(--fc-accent);
+         color:var(--fc-accent-fg);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer}
+  button:hover{opacity:.9}
+  button:focus-visible{outline:2px solid var(--fc-ring);outline-offset:2px}
+  .hint{margin:0;text-align:center;font-size:.75rem;line-height:1rem;color:var(--fc-fg-muted)}
+</style>
+<main>
+  <section class="card" aria-labelledby="h">
+    <div class="brand">
+      {{with logo .}}<img src="{{.}}" alt="" onerror="this.remove()">{{end}}
+      <span>{{.AppName}}</span>
+    </div>
+    <div class="msg">
+      <h1 id="h">{{.Heading}}</h1>
+      <p{{if .Warn}} class="warn"{{end}}>{{.Body}}</p>
+    </div>
+    {{if .Code}}
+    <div class="code">
+      <output id="c">{{.Code}}</output>
+      <button type="button" id="b">Copy</button>
+    </div>
+    {{end}}
+  </section>
+  <p class="hint">{{.Hint}}</p>
+</main>
+{{if .Code}}
+<script>
+  const b=document.getElementById("b"),c=document.getElementById("c");
+  b.addEventListener("click",async()=>{
+    const t=c.textContent.trim();
+    try{await navigator.clipboard.writeText(t)}
+    catch{const s=document.createElement("textarea");s.value=t;document.body.append(s);s.select();document.execCommand("copy");s.remove()}
+    b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600);
+  });
+</script>
+{{end}}

@@ -5,6 +5,28 @@ session from undoing a deliberate choice.
 
 ## [Unreleased]
 
+## v0.22.0 — 2026-12-02
+
+Tag: root module **v0.22.0**. Additive. No route, migration, CSRF or `pg.Schema` change.
+
+### Changed
+
+- **The CLI pages follow muse.** The loopback page and the code page drop every border,
+  take muse's colour tokens in light and dark, and set their text in Magnetik. Both cuts the
+  page uses (Regular, Medium) are embedded as woff2 data URIs, so a page served by a CLI on
+  127.0.0.1 needs no network to draw them. The markup moved to `internal/handoff/page.html`.
+
+### Added
+
+- **`loopback.Listener.Logo`.** A CLI sets it to its app's SVG mark, and the page draws it
+  beside the name and as the tab icon. It is inlined as a data URI for the same reason as the
+  fonts. Bytes that are not an SVG document are dropped. `handoff.Page.LogoSVG` carries it and
+  wins over `LogoURL`.
+- **`loopback.BrowserAvailable`.** Whether opening a URL here can reach a person: an opener on
+  `PATH`, no SSH session, and on Linux a `DISPLAY` or `WAYLAND_DISPLAY`. A CLI uses it to
+  pick the listener login, which needs no typing, and to fall back to the device login only
+  when there is no browser on this machine. `OpenBrowser` moved next to it, unchanged.
+
 ## v0.21.0 — 2026-11-16
 
 Tags: root module **v0.21.0** and `forfait` **v0.1.4** (its `go.mod` only) on one commit;

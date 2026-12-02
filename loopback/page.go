@@ -41,9 +41,10 @@ func (l *Listener) refuse(w http.ResponseWriter, heading, body string) {
 
 // page fills in what every page from this listener shares.
 //
-// There is no logo, deliberately. This server is a CLI binary answering on
-// 127.0.0.1, and a page that fetches an image over the network is a page that
-// hangs on the laptop whose network is the thing the user is trying to fix.
+// The logo is the CLI's own embedded SVG, never a URL. This server is a CLI
+// binary answering on 127.0.0.1, and a page that fetches an image over the
+// network is a page that hangs on the laptop whose network is the thing the
+// user is trying to fix.
 func (l *Listener) page(heading, body, hint string, warn bool) handoff.Page {
 	name := strings.TrimSpace(l.AppName)
 	if name == "" {
@@ -51,6 +52,7 @@ func (l *Listener) page(heading, body, hint string, warn bool) handoff.Page {
 	}
 	return handoff.Page{
 		AppName: name,
+		LogoSVG: l.Logo,
 		Heading: heading,
 		Body:    body,
 		Hint:    hint,

@@ -40,6 +40,11 @@ type Listener struct {
 	// it.
 	AppName string
 
+	// Logo is the app's mark as an SVG document, drawn beside the name. The
+	// CLI embeds it, so the page needs no network to show it. Empty draws the
+	// name alone.
+	Logo []byte
+
 	listener net.Listener
 	port     int
 }

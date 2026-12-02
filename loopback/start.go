@@ -5,8 +5,6 @@ import (
 	"encoding/base64"
 	"fmt"
 	"net/url"
-	"os/exec"
-	"runtime"
 	"strconv"
 	"strings"
 )
@@ -53,21 +51,4 @@ func RandomState() (string, error) {
 		return "", fmt.Errorf("loopback: cannot draw a login nonce: %w", err)
 	}
 	return base64.RawURLEncoding.EncodeToString(nonce), nil
-}
-
-// OpenBrowser hands the URL to the operating system's default browser. It is
-// best effort by design: false means no browser could be launched, which is an
-// ssh session or a container rather than a failure, and the caller prints the
-// URL for the user to open by hand.
-func OpenBrowser(rawURL string) bool {
-	var command *exec.Cmd
-	switch runtime.GOOS {
-	case "darwin":
-		command = exec.Command("open", rawURL)
-	case "windows":
-		command = exec.Command("cmd", "/C", "start", "", rawURL)
-	default:
-		command = exec.Command("xdg-open", rawURL)
-	}
-	return command.Start() == nil
 }
